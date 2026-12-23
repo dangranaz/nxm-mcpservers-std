@@ -1,0 +1,32 @@
+[package]
+name = "nxm_server"
+version = "0.11.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+axum.workspace = true
+hyper.workspace = true
+hyper-util.workspace = true
+nxm_config.workspace = true
+nxm_logs.workspace = true
+nxm_auth.workspace = true
+rmcp.workspace = true
+schemars.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+base64.workspace = true
+getrandom.workspace = true
+jsonwebtoken.workspace = true
+rsa.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+toml.workspace = true

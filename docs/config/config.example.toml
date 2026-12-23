@@ -1,0 +1,53 @@
+# Example configuration for nxm-mcpservers-std
+#
+# Location:   ~/.nxm/config/nxm-mcpservers-std.toml   (the home directory comes from $HOME)
+# Format:     TOML, at most 64 KiB, regular file (symlinks are rejected).
+# Permissions: directory 0700 and file 0600. A group- or world-writable directory or
+#              file is rejected at startup.
+#
+# If the directory or the file does not exist, the server creates them on first start
+# and writes the default values below. An existing file is never overwritten.
+#
+# Unknown keys are rejected. A reload with an invalid file keeps the last valid
+# configuration. Only `logging.level` is applied while the server runs; every other
+# change needs a restart. Full reference: CONFIGURATION_ENG.md / CONFIGURATION_ITA.md.
+#
+# This file holds no secrets: tokens are issued by your Authorization Server and
+# are never stored in the configuration.
+
+[server]
+# Human-readable server name. Must not be empty.
+name = "nxm-mcpservers-std"
+
+[workspace]
+# Working directory of the tool. The `.nxmignore` file lives here.
+# Accepted forms: "~", "~/<path>" or an absolute path ("/..."). The path must not
+# contain a ".." component. Created with mode 0700 if missing.
+# The default is ~/.nxm/ignore/<product_name>/; specific tools set their own.
+dir = "~/.nxm/ignore/nxm-mcpservers-std"
+
+[http]
+# Numeric IP address and port of the HTTP transport (`--transport http`).
+# "localhost" is not accepted; use 127.0.0.1 or [::1].
+# A non-loopback address is accepted only when [auth] below is complete.
+bind = "127.0.0.1:8080"
+
+[logging]
+# One of: error, warn, info, debug, trace. Applied live, without a restart.
+level = "info"
+
+# [auth] describes the Authorization Server whose OAuth 2.1 access tokens the HTTP
+# transport accepts. The stdio transport does not use it.
+#
+# The HTTP transport starts only if issuer, audience and jwks_url are ALL set and the
+# JWKS can be downloaded with at least one usable key; otherwise the server logs the
+# cause and exits with code 1. Set all three or none of them.
+#
+# Every URL must be https://, or http:// on loopback only (127.0.0.1, ::1, localhost),
+# with no user name, password or fragment. `issuer` must not have a query string.
+#
+# [auth]
+# issuer = "https://as.example.com"                           # Issuer URL (RFC 8414)
+# audience = "https://mcp.example.com/mcp"                    # Resource URL tokens are issued for
+# jwks_url = "https://as.example.com/.well-known/jwks.json"   # Signing keys, downloaded at startup
+# required_scopes = ["mcp:tools"]                             # Optional; up to 32, no duplicates

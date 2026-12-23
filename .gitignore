@@ -1,0 +1,7 @@
+target/
+build/
+logs/
+*.log
+.env
+prompts/
+mutants.out*/

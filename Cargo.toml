@@ -1,0 +1,76 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+edition = "2024"
+license = "PolyForm-Noncommercial-1.0.0"
+rust-version = "1.100.0"
+
+[workspace.dependencies]
+notify = "=9.0.0"
+serde = { version = "=1.0.230", features = ["derive"] }
+thiserror = "=2.0.21"
+toml = "=1.2.3"
+url = "=2.5.9"
+tracing = "=0.1.44"
+tracing-subscriber = { version = "=0.3.23", default-features = false, features = ["fmt", "std"] }
+tempfile = "=3.27.0"
+rmcp = { version = "=3.13.0", default-features = false, features = ["server", "macros", "transport-io", "transport-streamable-http-server", "schemars"] }
+tokio = { version = "=1.54.1", features = ["macros", "rt-multi-thread", "io-std", "net", "signal", "time", "io-util", "sync"] }
+axum = { version = "=0.8.9", default-features = false, features = ["http1", "tokio"] }
+hyper = { version = "=1.13.1", default-features = false, features = ["server", "http1"] }
+hyper-util = { version = "=0.1.22", default-features = false, features = ["server", "server-graceful", "service", "http1", "tokio"] }
+schemars = "=1.2.3"
+serde_json = "=1.0.157"
+jsonwebtoken = { version = "=12.0.0", default-features = false, features = ["rust_crypto"] }
+reqwest = { version = "=0.13.5", default-features = false, features = ["rustls"] }
+# Test-only (nxm_auth): runtime test keys, same versions jsonwebtoken already uses.
+rsa = "=0.10.0"
+p256 = { version = "=0.14.0", features = ["ecdsa", "pkcs8"] }
+getrandom = { version = "=0.4.4", features = ["sys_rng"] }
+base64 = "=0.23.1"
+nxm_config = { path = "crates/nxm_config" }
+nxm_logs = { path = "crates/nxm_logs" }
+nxm_auth = { path = "crates/nxm_auth" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+print_stdout = "deny"
+print_stderr = "deny"
+
+# --- DEV: fastest possible compile/test cycle ---
+[profile.dev]
+opt-level = 0                 # no optimization of our code → fast compile
+debug = "line-tables-only"    # minimal debuginfo for stacktraces/profiler, faster link
+incremental = true
+
+# DEPENDENCIES optimized even in dev: compiled once (then in the sccache cache)
+# but their code runs fast during our tests.
+[profile.dev.package."*"]
+opt-level = 2
+
+# --- RELEASE: runtime-optimized binary for stable products ---
+[profile.release]
+opt-level = 3
+lto = "thin"                  # cross-crate inlining, moderate build cost
+codegen-units = 1             # more optimization (slower build, faster runtime)
+strip = "symbols"
+
+# --- PROFILING: release WITH symbols, for samply/flamegraph ---
+[profile.profiling]
+inherits = "release"
+debug = true
+strip = false
+
+# --- BENCH: symbols for benchmark profiling ---
+[profile.bench]
+debug = 1
