@@ -169,7 +169,7 @@ cargo audit
 - `scripts/build.sh` compila il binario release in `build/` con versione e link `nxm_server`.
 - `scripts/up.sh` avvia il server HTTP in background (pid file in `build/`).
 - `scripts/down.sh` ferma il server avviato con `up.sh`.
-- `scripts/mirror.sh` copia il progetto (senza `build/` e i file interni) in una destinazione pulita e crea un repository git con un solo commit e `origin` verso GitHub (solo locale, nessun push).
+- `scripts/mirror.sh [--update]` copia il progetto in una destinazione pulita e crea un repository git con un solo commit; con `--update` sincronizza la copia esistente con un commit incrementale sopra la storia esistente (solo locale, nessun push).
 
 ## Documentazione
 
