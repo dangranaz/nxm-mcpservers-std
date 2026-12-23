@@ -227,6 +227,18 @@ fn docs_structure_and_links() -> Result<(), Box<dyn Error>> {
     Ok(())
 }
 
+/// `README.md` is what GitHub and GitLab show on the project page: it must be
+/// exactly the English README, so the two cannot drift apart.
+#[test]
+fn readme_md_equals_english_readme() -> Result<(), Box<dyn Error>> {
+    let root = workspace_root()?;
+    let readme = read_file(&root.join("README.md"))?;
+    let english = read_file(&root.join("README_ENG.md"))?;
+    assert!(!english.is_empty(), "README_ENG.md is empty");
+    assert_eq!(readme, english, "README.md differs from README_ENG.md");
+    Ok(())
+}
+
 /// Dev-dependency check: nxm_auth and nxm_config are normal deps of nxm_server;
 /// toml is already in dev-dependencies.
 #[test]
